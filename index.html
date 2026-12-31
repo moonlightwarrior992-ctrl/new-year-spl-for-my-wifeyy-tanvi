@@ -23,7 +23,7 @@
       background: #040410;
     }
 
-    /* ---------------- LOCK SCREEN ---------------- */
+    /* ---------------- CINNAMOROLL LOCK SCREEN ---------------- */
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -32,8 +32,9 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top, #1d1140 0%, #0d0824 55%, #04030c 100%);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      background: linear-gradient(180deg, #9ed9ff 0%, #c8ecff 45%, #eaf7ff 78%, #fff6fb 100%);
+      overflow: hidden;
+      transition: opacity 0.85s ease, transform 0.85s ease;
     }
 
     .lock-screen.unlocked {
@@ -42,48 +43,131 @@
       pointer-events: none;
     }
 
-    .lock-card {
-      width: 100%;
-      max-width: 400px;
-      padding: 38px 28px;
-      border-radius: 28px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 215, 255, 0.35);
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 35px rgba(199, 125, 255, 0.3);
+    /* Fluffy Animated Clouds */
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 100px;
+      opacity: 0.92;
+      box-shadow: 0 12px 30px rgba(130, 195, 245, 0.28);
+      pointer-events: none;
+      animation: cloudDrift linear infinite;
     }
 
-    .lock-icon {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      animation: heartbeat 1.8s infinite;
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 150px; height: 48px;
+      top: 10%; left: -180px;
+      animation-duration: 24s;
+    }
+    .cloud-1::before { width: 65px; height: 65px; top: -32px; left: 22px; }
+    .cloud-1::after { width: 52px; height: 52px; top: -24px; right: 22px; }
+
+    .cloud-2 {
+      width: 210px; height: 64px;
+      top: 28%; left: -240px;
+      animation-duration: 32s;
+      animation-delay: -9s;
+      opacity: 0.82;
+    }
+    .cloud-2::before { width: 88px; height: 88px; top: -42px; left: 32px; }
+    .cloud-2::after { width: 70px; height: 70px; top: -32px; right: 28px; }
+
+    .cloud-3 {
+      width: 170px; height: 52px;
+      bottom: 14%; left: -200px;
+      animation-duration: 28s;
+      animation-delay: -15s;
+    }
+    .cloud-3::before { width: 72px; height: 72px; top: -35px; left: 26px; }
+    .cloud-3::after { width: 58px; height: 58px; top: -26px; right: 24px; }
+
+    .cloud-4 {
+      width: 130px; height: 42px;
+      bottom: 30%; left: -160px;
+      animation-duration: 21s;
+      animation-delay: -4s;
+      opacity: 0.78;
+    }
+    .cloud-4::before { width: 55px; height: 55px; top: -26px; left: 20px; }
+    .cloud-4::after { width: 46px; height: 46px; top: -20px; right: 18px; }
+
+    /* Floating Cinnamoroll Sparkles / Hearts / Stars */
+    .cinna-float {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpDown 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(120, 190, 255, 0.45));
+    }
+
+    /* Cinnamoroll Lock Card */
+    .lock-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 410px;
+      padding: 30px 28px 34px;
+      border-radius: 34px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 3px solid #ffffff;
+      box-shadow:
+        0 20px 55px rgba(95, 168, 224, 0.38),
+        0 0 0 6px rgba(182, 224, 255, 0.45);
+    }
+
+    /* Animated CSS/SVG Cinnamoroll Mascot */
+    .cinna-mascot {
+      width: 148px;
+      height: 112px;
+      margin: -68px auto 6px;
+      animation: cinnaBob 3s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(110, 180, 235, 0.45));
+    }
+
+    .cinna-ear-left {
+      transform-origin: 48px 54px;
+      animation: earFlapLeft 2.4s ease-in-out infinite;
+    }
+
+    .cinna-ear-right {
+      transform-origin: 100px 54px;
+      animation: earFlapRight 2.4s ease-in-out infinite;
     }
 
     .lock-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
-      color: #ffd6ff;
-      text-shadow: 0 0 18px rgba(199, 125, 255, 0.85);
-      margin-bottom: 6px;
+      font-size: 2.55rem;
+      color: #4a90c2;
+      text-shadow: 0 2px 10px rgba(150, 210, 255, 0.65);
+      margin-bottom: 4px;
     }
 
     .lock-sub {
-      font-size: 0.92rem;
-      color: #e8d8ff;
-      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: #5c7f9e;
+      margin-bottom: 20px;
+      font-weight: 500;
     }
 
     .lock-input {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-radius: 50px;
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      border: 2px solid #b8e1ff;
+      background: #f5fbff;
+      color: #3a75a8;
       font-family: 'Poppins', sans-serif;
       font-size: 1.15rem;
+      font-weight: 600;
       text-align: center;
       letter-spacing: 5px;
       outline: none;
@@ -92,21 +176,31 @@
 
     .lock-input::placeholder {
       letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 0.92rem;
+      color: #8ab4d6;
+      font-size: 0.9rem;
+      font-weight: 400;
     }
 
     .lock-input:focus {
-      border-color: #e0aaff;
-      box-shadow: 0 0 18px rgba(224, 170, 255, 0.7);
+      border-color: #6ab8f7;
+      box-shadow: 0 0 0 4px rgba(135, 206, 250, 0.38);
     }
 
     .lock-error {
       min-height: 22px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #e85a8b;
+      font-weight: 600;
+    }
+
+    .btn-cinna {
       margin-top: 10px;
-      font-size: 0.88rem;
-      color: #ff8fa3;
-      font-weight: 500;
+      background: linear-gradient(135deg, #6ec3ff, #9fd8ff);
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(50, 120, 180, 0.35);
+      box-shadow: 0 8px 22px rgba(110, 195, 255, 0.55);
+      border: 2px solid #ffffff;
     }
 
     .shake {
@@ -629,6 +723,31 @@
     }
 
     /* Animations */
+    @keyframes cloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 320px)); }
+    }
+
+    @keyframes cinnaBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes earFlapLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    @keyframes earFlapRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-10px); }
@@ -701,12 +820,49 @@
 </head>
 <body>
 
-  <!-- LOCK SCREEN -->
+  <!-- CINNAMOROLL THEME LOCK SCREEN -->
   <div id="lockScreen" class="lock-screen">
+    <!-- Drifting Fluffy Clouds -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+
+    <!-- Floating Cute Cinnamoroll Sparkles, Hearts & Stars -->
+    <div class="cinna-float" style="top:14%; left:12%; font-size:28px;">☁️</div>
+    <div class="cinna-float" style="top:18%; right:14%; font-size:24px; animation-delay:-1s;">💙</div>
+    <div class="cinna-float" style="bottom:20%; left:16%; font-size:26px; animation-delay:-2s;">✨</div>
+    <div class="cinna-float" style="bottom:22%; right:16%; font-size:28px; animation-delay:-0.5s;">🎀</div>
+    <div class="cinna-float" style="top:45%; left:8%; font-size:22px; animation-delay:-1.7s;">⭐</div>
+    <div class="cinna-float" style="top:42%; right:9%; font-size:24px; animation-delay:-2.5s;">💖</div>
+
     <div class="lock-card" id="lockCard">
-      <div class="lock-icon">🔒💜</div>
+      <!-- Animated Cinnamoroll SVG Character -->
+      <svg class="cinna-mascot" viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Floppy Ear -->
+        <ellipse class="cinna-ear-left" cx="30" cy="60" rx="26" ry="13" transform="rotate(-18 30 60)" fill="#ffffff" stroke="#b9e2ff" stroke-width="2.5"/>
+        <!-- Right Floppy Ear -->
+        <ellipse class="cinna-ear-right" cx="120" cy="60" rx="26" ry="13" transform="rotate(18 120 60)" fill="#ffffff" stroke="#b9e2ff" stroke-width="2.5"/>
+        <!-- Head -->
+        <ellipse cx="75" cy="58" rx="40" ry="30" fill="#ffffff" stroke="#b9e2ff" stroke-width="2.5"/>
+        <!-- Left & Right Eyes (Cinnamoroll Sky Blue) -->
+        <ellipse cx="56" cy="58" rx="5.2" ry="6.2" fill="#5aa9e6"/>
+        <circle cx="54.2" cy="56" r="1.8" fill="#ffffff"/>
+        <ellipse cx="94" cy="58" rx="5.2" ry="6.2" fill="#5aa9e6"/>
+        <circle cx="92.2" cy="56" r="1.8" fill="#ffffff"/>
+        <!-- Soft Pink Blushing Cheeks -->
+        <ellipse cx="47" cy="67" rx="7" ry="4" fill="#ffb8d2" opacity="0.8"/>
+        <ellipse cx="103" cy="67" rx="7" ry="4" fill="#ffb8d2" opacity="0.8"/>
+        <!-- Cute 'w' Smile -->
+        <path d="M68 65 Q71.5 70 75 65 Q78.5 70 82 65" fill="none" stroke="#5aa9e6" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Tiny Bow Accent -->
+        <circle cx="104" cy="36" r="4.5" fill="#ffb8d2"/>
+        <path d="M104 36 L96 30 L96 42 Z" fill="#ff99c0"/>
+        <path d="M104 36 L112 30 L112 42 Z" fill="#ff99c0"/>
+      </svg>
+
       <h2 class="lock-title">For My Tanvi Only</h2>
-      <p class="lock-sub">Enter the secret passcode to unlock your New Year surprise ✨</p>
+      <p class="lock-sub">Enter the secret passcode to unlock your New Year surprise ☁️💙</p>
       <input
         type="password"
         id="passInput"
@@ -716,7 +872,7 @@
         maxlength="12"
       />
       <div class="lock-error" id="lockError"></div>
-      <button class="btn btn-purple" onclick="checkPasscode()">Unlock 💜</button>
+      <button class="btn btn-cinna" onclick="checkPasscode()">Unlock ☁️💙</button>
     </div>
   </div>
 
@@ -846,15 +1002,15 @@
       const val = passInput.value.trim();
       if (val === SECRET_PASS) {
         lockError.textContent = "";
-        spawnHeartBurst(45);
+        spawnHeartBurst(50);
         lockScreen.classList.add('unlocked');
         setTimeout(() => {
           lockScreen.style.display = 'none';
-        }, 800);
+        }, 850);
       } else {
         lockError.textContent = "Wrong passcode, try again bbe 🥺";
         lockCard.classList.remove('shake');
-        void lockCard.offsetWidth; // trigger reflow
+        void lockCard.offsetWidth;
         lockCard.classList.add('shake');
         passInput.value = "";
       }
