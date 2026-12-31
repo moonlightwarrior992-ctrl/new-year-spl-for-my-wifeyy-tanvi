@@ -23,6 +23,96 @@
       background: #040410;
     }
 
+    /* ---------------- LOCK SCREEN ---------------- */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1d1140 0%, #0d0824 55%, #04030c 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 38px 28px;
+      border-radius: 28px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 215, 255, 0.35);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 35px rgba(199, 125, 255, 0.3);
+    }
+
+    .lock-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: heartbeat 1.8s infinite;
+    }
+
+    .lock-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: #ffd6ff;
+      text-shadow: 0 0 18px rgba(199, 125, 255, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .lock-sub {
+      font-size: 0.92rem;
+      color: #e8d8ff;
+      margin-bottom: 22px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 5px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .lock-input::placeholder {
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.92rem;
+    }
+
+    .lock-input:focus {
+      border-color: #e0aaff;
+      box-shadow: 0 0 18px rgba(224, 170, 255, 0.7);
+    }
+
+    .lock-error {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #ff8fa3;
+      font-weight: 500;
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease;
+    }
+
     /* Fullscreen Pages */
     .page {
       position: fixed;
@@ -33,7 +123,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px 85px;
+      padding: 24px 18px 90px;
       text-align: center;
       opacity: 0;
       pointer-events: none;
@@ -77,7 +167,6 @@
       animation: orbFloat 14s ease-in-out infinite alternate;
     }
 
-    /* Subtle Animated Shimmer Overlay */
     .shimmer-overlay {
       position: fixed;
       inset: 0;
@@ -121,7 +210,7 @@
       box-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
     }
 
-    /* Enhanced Glass Card */
+    /* Glass Card */
     .glass-card {
       position: relative;
       z-index: 6;
@@ -138,7 +227,7 @@
 
     /* Buttons */
     .btn {
-      margin-top: 26px;
+      margin-top: 24px;
       padding: 14px 36px;
       border: none;
       border-radius: 50px;
@@ -407,38 +496,40 @@
     /* ---------------- PAGE 5: OUR LIL MEMORIES POP-UPS ---------------- */
     #page5 {
       background: linear-gradient(180deg, #161838 0%, #3f2b63 45%, #8f4f7e 78%, #f38181 100%);
+      justify-content: flex-start;
+      padding-top: 32px;
     }
 
     .mem-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 6.2vw, 3.8rem);
+      font-size: clamp(2.4rem, 5.8vw, 3.5rem);
       color: #fff;
       text-shadow: 0 0 24px rgba(255, 255, 255, 0.75);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       position: relative;
       z-index: 6;
     }
 
     .memories-container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 11px;
+      margin-bottom: 16px;
       position: relative;
       z-index: 6;
     }
 
     .mem-bubble {
-      background: rgba(255, 255, 255, 0.17);
+      background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: 20px;
-      padding: 14px 22px;
-      font-size: 0.99rem;
-      line-height: 1.6;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      line-height: 1.55;
       color: #fff;
       text-align: left;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
@@ -452,14 +543,72 @@
       transform: translateY(0) scale(1);
     }
 
+    /* GRAND, BIG FINALE MESSAGE */
     .mem-bubble.finale {
+      position: relative;
       text-align: center;
+      padding: 30px 24px;
+      margin-top: 10px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 46, 99, 0.55), rgba(157, 78, 221, 0.6), rgba(255, 200, 87, 0.45));
+      background-size: 300% 300%;
+      border: 2.5px solid #fff;
+      overflow: hidden;
+      box-shadow:
+        0 0 35px rgba(255, 117, 140, 0.95),
+        0 0 70px rgba(199, 125, 255, 0.85),
+        inset 0 0 30px rgba(255, 255, 255, 0.35);
+      animation: gradientShift 5s ease infinite, finalePulse 2s ease-in-out infinite alternate;
+    }
+
+    .mem-bubble.finale::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: rotate(25deg);
+      animation: shineSweep 3s infinite;
+    }
+
+    .finale-top {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7.5vw, 4.4rem);
+      line-height: 1.2;
+      color: #fff;
+      text-shadow:
+        0 0 18px rgba(255, 255, 255, 0.95),
+        0 0 36px rgba(255, 117, 140, 0.95),
+        0 0 58px rgba(199, 125, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .finale-love {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.22rem, 3.5vw, 1.6rem);
+      font-size: clamp(1.55rem, 4.5vw, 2.3rem);
       font-weight: 700;
-      background: linear-gradient(135deg, rgba(255, 117, 140, 0.62), rgba(157, 78, 221, 0.62));
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 36px rgba(255, 182, 193, 0.85);
+      letter-spacing: 1px;
+      margin-top: 8px;
+      background: linear-gradient(90deg, #fff6b7, #ffd1dc, #e0aaff, #fff6b7);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.8));
+      animation: textShimmer 3s linear infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .finale-icons {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      margin-top: 10px;
+      letter-spacing: 8px;
+      animation: heartbeat 1.6s infinite;
+      position: relative;
+      z-index: 2;
     }
 
     /* Sparkle Cursor Trail & Burst Hearts */
@@ -475,11 +624,17 @@
       position: fixed;
       pointer-events: none;
       z-index: 999;
-      font-size: 26px;
-      animation: flyUp 2.6s ease-out forwards;
+      font-size: 28px;
+      animation: flyUp 2.8s ease-out forwards;
     }
 
     /* Animations */
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+
     @keyframes orbFloat {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(45px, -35px) scale(1.18); }
@@ -488,6 +643,15 @@
     @keyframes glowPulse {
       from { filter: drop-shadow(0 0 18px rgba(246, 201, 69, 0.55)); }
       to { filter: drop-shadow(0 0 42px rgba(255, 223, 115, 1)); }
+    }
+
+    @keyframes finalePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.035); }
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
     }
 
     @keyframes gradientShift {
@@ -530,18 +694,37 @@
       }
       100% {
         opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(1.55) rotate(var(--rot));
+        transform: translate(var(--dx), var(--dy)) scale(1.6) rotate(var(--rot));
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒💜</div>
+      <h2 class="lock-title">For My Tanvi Only</h2>
+      <p class="lock-sub">Enter the secret passcode to unlock your New Year surprise ✨</p>
+      <input
+        type="password"
+        id="passInput"
+        class="lock-input"
+        placeholder="Enter passcode..."
+        inputmode="numeric"
+        maxlength="12"
+      />
+      <div class="lock-error" id="lockError"></div>
+      <button class="btn btn-purple" onclick="checkPasscode()">Unlock 💜</button>
+    </div>
+  </div>
+
   <!-- Ambient Glowing Background Orbs -->
   <div class="orbs-layer" id="orbsLayer"></div>
   <div class="shimmer-overlay"></div>
 
-  <!-- Shared Animated Effects Canvas (Fireworks, Stars, Shooting Stars, Hearts) -->
+  <!-- Shared Animated Effects Canvas -->
   <canvas id="bgCanvas" class="bg-canvas"></canvas>
 
   <!-- PAGE 1: NEW YEAR 2027 -->
@@ -626,7 +809,9 @@
         Forget the past ok bbe, just u and me starting a new life.
       </div>
       <div class="mem-bubble finale">
-        Happy New Year my wifeyy and my sweet Tanvii, I love you! 🎆💜🐰
+        <div class="finale-top">Happy New Year<br>My Wifeyy &amp; My Sweet Tanvii</div>
+        <div class="finale-love">I LOVE YOU FOREVER!</div>
+        <div class="finale-icons">🎆 💜 💍 🐰 ❤️</div>
       </div>
     </div>
     <button class="btn btn-rose" onclick="replayMemories()">Replay Memories ✨</button>
@@ -642,8 +827,38 @@
   </div>
 
   <script>
+    const SECRET_PASS = "20030322";
     let currentPage = 1;
     let memoryTimers = [];
+    let finaleActive = false;
+
+    // Lock Screen Logic
+    const passInput = document.getElementById('passInput');
+    const lockScreen = document.getElementById('lockScreen');
+    const lockCard = document.getElementById('lockCard');
+    const lockError = document.getElementById('lockError');
+
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPasscode();
+    });
+
+    function checkPasscode() {
+      const val = passInput.value.trim();
+      if (val === SECRET_PASS) {
+        lockError.textContent = "";
+        spawnHeartBurst(45);
+        lockScreen.classList.add('unlocked');
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+        }, 800);
+      } else {
+        lockError.textContent = "Wrong passcode, try again bbe 🥺";
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth; // trigger reflow
+        lockCard.classList.add('shake');
+        passInput.value = "";
+      }
+    }
 
     // Dynamic ambient orbs matching each page's theme
     const orbPalettes = {
@@ -680,6 +895,7 @@
       document.getElementById('page' + num).classList.add('active');
       document.querySelectorAll('.dot')[num - 1].classList.add('active');
       currentPage = num;
+      finaleActive = false;
       renderOrbs(num);
 
       if (num === 5) {
@@ -711,27 +927,27 @@
     function sayYes() {
       const resp = document.getElementById('yesResponse');
       resp.textContent = "Yayyy!! Forever starts now, my Wifeyy! 💍💜";
-      spawnHeartBurst(80);
+      spawnHeartBurst(85);
       setTimeout(() => goToPage(5), 2400);
     }
 
     function spawnHeartBurst(count) {
-      const emojis = ['❤️', '💖', '💜', '💕', '💗', '💍', '✨', '🐰'];
+      const emojis = ['❤️', '💖', '💜', '💕', '💗', '💍', '✨', '🐰', '🎆'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'burst-heart';
         el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        el.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 90) + 'px';
-        el.style.top = (window.innerHeight / 2 + (Math.random() - 0.5) * 50) + 'px';
-        const dx = (Math.random() - 0.5) * window.innerWidth * 0.98;
-        const dy = -(Math.random() * window.innerHeight * 0.88 + 80);
-        const rot = (Math.random() - 0.5) * 380 + 'deg';
+        el.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 120) + 'px';
+        el.style.top = (window.innerHeight / 2 + (Math.random() - 0.5) * 80) + 'px';
+        const dx = (Math.random() - 0.5) * window.innerWidth * 1.05;
+        const dy = -(Math.random() * window.innerHeight * 0.92 + 60);
+        const rot = (Math.random() - 0.5) * 420 + 'deg';
         el.style.setProperty('--dx', dx + 'px');
         el.style.setProperty('--dy', dy + 'px');
         el.style.setProperty('--rot', rot);
-        el.style.animationDuration = (1.7 + Math.random() * 1.4) + 's';
+        el.style.animationDuration = (1.7 + Math.random() * 1.6) + 's';
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 3300);
+        setTimeout(() => el.remove(), 3400);
       }
     }
 
@@ -747,10 +963,11 @@
       gCard.style.transform = '';
     });
 
-    // Page 5: Sequential Memory Pop-Ups
+    // Page 5: Sequential Memory Pop-Ups + Big Finale Celebration
     function triggerMemories() {
       memoryTimers.forEach(t => clearTimeout(t));
       memoryTimers = [];
+      finaleActive = false;
       const bubbles = document.querySelectorAll('#memoriesBox .mem-bubble');
       bubbles.forEach(b => b.classList.remove('show'));
 
@@ -758,7 +975,11 @@
         const timer = setTimeout(() => {
           bubble.classList.add('show');
           if (idx === bubbles.length - 1) {
-            spawnHeartBurst(45);
+            finaleActive = true;
+            bubble.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            spawnHeartBurst(75);
+            setTimeout(() => spawnHeartBurst(55), 650);
+            setTimeout(() => spawnHeartBurst(45), 1300);
           }
         }, 450 + idx * 950);
         memoryTimers.push(timer);
@@ -769,7 +990,7 @@
       triggerMemories();
     }
 
-    // High-Effect Background Canvas (Fireworks + Shooting Stars + Floating Theme Icons)
+    // High-Effect Background Canvas
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
     let W, H;
@@ -784,7 +1005,7 @@
     window.addEventListener('resize', resize);
     resize();
 
-    for (let i = 0; i < 85; i++) {
+    for (let i = 0; i < 90; i++) {
       particles.push({
         x: Math.random() * W,
         y: Math.random() * H,
@@ -798,13 +1019,13 @@
 
     function createFirework() {
       const fx = Math.random() * W;
-      const fy = Math.random() * H * 0.52;
-      const colors = ['#ffd700', '#fff3a1', '#ff758c', '#c77dff', '#72efdd', '#ffffff'];
+      const fy = Math.random() * H * 0.55;
+      const colors = ['#ffd700', '#fff3a1', '#ff758c', '#c77dff', '#72efdd', '#ffffff', '#ff2e63'];
       const color = colors[Math.floor(Math.random() * colors.length)];
-      const count = 36;
+      const count = finaleActive ? 48 : 36;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count;
-        const speed = Math.random() * 4.2 + 1.2;
+        const speed = Math.random() * (finaleActive ? 5.2 : 4.2) + 1.2;
         fireworks.push({
           x: fx, y: fy,
           vx: Math.cos(angle) * speed,
@@ -828,8 +1049,8 @@
     function animate() {
       ctx.clearRect(0, 0, W, H);
 
-      // Shooting stars across all pages
-      if (Math.random() < 0.012) createShootingStar();
+      // Shooting stars
+      if (Math.random() < 0.014) createShootingStar();
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const s = shootingStars[i];
         s.x += s.speed;
@@ -850,8 +1071,9 @@
         ctx.stroke();
       }
 
-      // Fireworks on Page 1 & Page 5
-      if ((currentPage === 1 || currentPage === 5) && Math.random() < 0.045) {
+      // Fireworks
+      const fwChance = finaleActive ? 0.11 : (currentPage === 1 || currentPage === 5 ? 0.045 : 0);
+      if (Math.random() < fwChance) {
         createFirework();
       }
 
@@ -866,7 +1088,7 @@
           continue;
         }
         ctx.beginPath();
-        ctx.arc(f.x, f.y, 2.4, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, finaleActive ? 2.8 : 2.4, 0, Math.PI * 2);
         ctx.fillStyle = f.color;
         ctx.globalAlpha = f.life;
         ctx.fill();
@@ -887,9 +1109,9 @@
         if (currentPage === 3) {
           ctx.font = `${p.r * 5.2}px Arial`;
           ctx.fillText('💜', p.x, p.y);
-        } else if (currentPage === 2 || currentPage === 4) {
-          ctx.font = `${p.r * 5}px Arial`;
-          ctx.fillText(Math.random() > 0.5 ? '💖' : '❤', p.x, p.y);
+        } else if (currentPage === 2 || currentPage === 4 || finaleActive) {
+          ctx.font = `${p.r * 5.4}px Arial`;
+          ctx.fillText(Math.random() > 0.5 ? '💖' : '💜', p.x, p.y);
         } else {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
